@@ -159,47 +159,50 @@ export function MenuBar({ actions }: MenuBarProps) {
     hour: 'numeric',
     minute: '2-digit'
   });
+
   const handleMenuClick = useCallback((label: string) => {
     setOpenMenu((prev) => prev === label ? null : label);
   }, []);
   const closeMenu = useCallback(() => setOpenMenu(null), []);
+
   const menus: MenuGroup[] = [
   {
     label: 'File',
     items: [
     {
       label: 'New Design',
-      action: actions.onNewDesign
+      shortcut: '⌘N',
+      action: actions.resetState
     },
     {
       divider: true
     },
     {
       label: 'Save local copy',
-      action: actions.onSaveLocal
+      action: actions.saveLocalCopy
     },
     {
       label: 'Save to presets...',
       shortcut: '⌘⌥S',
-      action: actions.onSavePreset
+      action: actions.savePreset
     },
     {
       divider: true
     },
     {
       label: 'Import JSON...',
-      action: actions.onImportJSON
+      action: actions.importJSON
     },
     {
       label: 'Export JSON',
-      action: actions.onExportJSON
+      action: actions.exportJSON
     },
     {
       divider: true
     },
     {
       label: 'Share URL',
-      action: actions.onShareURL
+      action: actions.shareURL
     },
     {
       divider: true
@@ -207,20 +210,20 @@ export function MenuBar({ actions }: MenuBarProps) {
     {
       label: 'Export SVG',
       shortcut: '⌘E',
-      action: actions.onExportSVG
+      action: actions.exportSVG
     },
     {
       label: 'Export PNG (1x)',
-      action: () => actions.onExportPNG(1)
+      action: () => actions.exportPNG(1)
     },
     {
       label: 'Export PNG (2x)',
       shortcut: '⌘⇧E',
-      action: () => actions.onExportPNG(2)
+      action: () => actions.exportPNG(2)
     },
     {
       label: 'Export PNG (4x)',
-      action: () => actions.onExportPNG(4)
+      action: () => actions.exportPNG(4)
     },
     {
       divider: true
@@ -228,11 +231,11 @@ export function MenuBar({ actions }: MenuBarProps) {
     {
       label: 'Copy CSS',
       shortcut: '⌘⇧C',
-      action: actions.onCopyCSS
+      action: actions.exportCSS
     },
     {
       label: 'Copy SVG',
-      action: actions.onCopySVG
+      action: actions.copySVG
     }]
 
   },
@@ -242,13 +245,13 @@ export function MenuBar({ actions }: MenuBarProps) {
     {
       label: 'Undo',
       shortcut: '⌘Z',
-      action: actions.onUndo,
+      action: actions.undo,
       disabled: !actions.canUndo
     },
     {
       label: 'Redo',
       shortcut: '⌘⇧Z',
-      action: actions.onRedo,
+      action: actions.redo,
       disabled: !actions.canRedo
     },
     {
@@ -259,41 +262,32 @@ export function MenuBar({ actions }: MenuBarProps) {
       sub: [
       {
         label: 'Copy SVG',
-        action: actions.onCopySVG
+        action: actions.copySVG
       },
       {
         label: 'Copy CSS',
         shortcut: '⌘⇧C',
-        action: actions.onCopyCSS
+        action: actions.exportCSS
       }]
 
     },
     {
       label: 'Duplicate',
       shortcut: '⌘D',
-      action: actions.onDuplicate
-    },
-    {
-      label: 'Delete (Reset Position)',
-      shortcut: 'Del',
-      action: actions.onDelete
+      action: actions.duplicateAsPreset
     },
     {
       divider: true
     },
     {
-      label: 'Set default properties',
-      action: actions.onResetDefaults
-    },
-    {
       label: 'Copy properties',
       shortcut: '⌘⌥C',
-      action: actions.onCopyProperties
+      action: actions.copyProperties
     },
     {
       label: 'Paste properties',
       shortcut: '⌘⌥V',
-      action: actions.onPasteProperties
+      action: actions.pasteProperties
     }]
 
   },
@@ -303,7 +297,7 @@ export function MenuBar({ actions }: MenuBarProps) {
     {
       label: 'Show/Hide UI',
       shortcut: '⌘\\',
-      action: actions.onToggleAllUI
+      action: actions.toggleAllUI
     },
     {
       divider: true
@@ -314,17 +308,17 @@ export function MenuBar({ actions }: MenuBarProps) {
       {
         label: 'Layers Panel',
         checked: actions.leftPanelOpen,
-        action: actions.onToggleLeftPanel
+        action: actions.toggleLeftPanel
       },
       {
         label: 'Controls Panel',
         checked: actions.rightPanelOpen,
-        action: actions.onToggleRightPanel
+        action: actions.toggleRightPanel
       },
       {
         label: 'Code Preview',
         checked: actions.codePreviewOpen,
-        action: actions.onToggleCodePreview
+        action: actions.toggleCodePreview
       }]
 
     },
@@ -334,7 +328,7 @@ export function MenuBar({ actions }: MenuBarProps) {
     {
       label: 'Keyboard Shortcuts',
       shortcut: '?',
-      action: actions.onShowShortcuts
+      action: actions.showShortcuts
     },
     {
       divider: true
@@ -342,22 +336,22 @@ export function MenuBar({ actions }: MenuBarProps) {
     {
       label: 'Switch to Design',
       shortcut: '1',
-      action: () => actions.onSwitchTab('DESIGN')
+      action: () => actions.setActiveTab('DESIGN')
     },
     {
       label: 'Switch to Glow',
       shortcut: '2',
-      action: () => actions.onSwitchTab('GLOW')
+      action: () => actions.setActiveTab('GLOW')
     },
     {
       label: 'Switch to FX',
       shortcut: '3',
-      action: () => actions.onSwitchTab('FX')
+      action: () => actions.setActiveTab('FX')
     },
     {
       label: 'Switch to Text',
       shortcut: '4',
-      action: () => actions.onSwitchTab('TEXT')
+      action: () => actions.setActiveTab('TEXT')
     }]
 
   },
@@ -367,27 +361,27 @@ export function MenuBar({ actions }: MenuBarProps) {
     {
       label: 'Flip horizontal',
       shortcut: '⇧H',
-      action: actions.onFlipH
+      action: actions.flipHorizontal
     },
     {
       label: 'Flip vertical',
       shortcut: '⇧V',
-      action: actions.onFlipV
+      action: actions.flipVertical
     },
     {
       divider: true
     },
     {
       label: 'Rotate 180°',
-      action: actions.onRotate180
+      action: actions.rotate180
     },
     {
       label: 'Rotate 90° right',
-      action: actions.onRotate90CW
+      action: actions.rotate90CW
     },
     {
       label: 'Rotate 90° left',
-      action: actions.onRotate90CCW
+      action: actions.rotate90CCW
     },
     {
       divider: true
@@ -395,12 +389,12 @@ export function MenuBar({ actions }: MenuBarProps) {
     {
       label: 'Bring to front',
       shortcut: ']',
-      action: actions.onBringToFront
+      action: actions.bringToFront
     },
     {
       label: 'Send to back',
       shortcut: '[',
-      action: actions.onSendToBack
+      action: actions.sendToBack
     },
     {
       divider: true
@@ -408,12 +402,12 @@ export function MenuBar({ actions }: MenuBarProps) {
     {
       label: 'Show/Hide selection',
       shortcut: '⌘⇧H',
-      action: actions.onToggleVisibility
+      action: actions.toggleActiveVisibility
     },
     {
       label: 'Lock/Unlock selection',
       shortcut: '⌘⇧L',
-      action: actions.onToggleLock
+      action: actions.toggleActiveLock
     }]
 
   },
@@ -423,25 +417,25 @@ export function MenuBar({ actions }: MenuBarProps) {
     {
       label: 'Bold',
       shortcut: '⌘B',
-      action: actions.onToggleBold,
+      action: actions.toggleBold,
       checked: actions.textIsBold
     },
     {
       label: 'Italic',
       shortcut: '⌘I',
-      action: actions.onToggleItalic,
+      action: actions.toggleItalic,
       checked: actions.textIsItalic
     },
     {
       label: 'Underline',
       shortcut: '⌘U',
-      action: actions.onToggleUnderline,
+      action: actions.toggleUnderline,
       checked: actions.textIsUnderline
     },
     {
       label: 'Strikethrough',
       shortcut: '⌘⇧X',
-      action: actions.onToggleStrikethrough,
+      action: actions.toggleStrikethrough,
       checked: actions.textIsStrikethrough
     },
     {
@@ -453,19 +447,19 @@ export function MenuBar({ actions }: MenuBarProps) {
       {
         label: 'Align Left',
         shortcut: '⌘⇧L',
-        action: () => actions.onSetTextAlign('left'),
+        action: () => actions.setTextAlign('left'),
         checked: actions.textAlign === 'left'
       },
       {
         label: 'Align Center',
         shortcut: '⌘⇧E',
-        action: () => actions.onSetTextAlign('center'),
+        action: () => actions.setTextAlign('center'),
         checked: actions.textAlign === 'center'
       },
       {
         label: 'Align Right',
         shortcut: '⌘⇧R',
-        action: () => actions.onSetTextAlign('right'),
+        action: () => actions.setTextAlign('right'),
         checked: actions.textAlign === 'right'
       }]
 

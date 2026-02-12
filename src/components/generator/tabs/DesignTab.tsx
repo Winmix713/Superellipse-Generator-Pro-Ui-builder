@@ -112,9 +112,9 @@ export function DesignTab({
 
       {!state.useIndividualCorners ?
       <IOSSlider
-        label="Exponent (n)"
+        label="Corner Smoothing"
         value={state.exponent}
-        min={0.1}
+        min={1}
         max={10}
         step={0.1}
         onChange={(val) =>
@@ -122,8 +122,11 @@ export function DesignTab({
           exponent: val
         })
         }
-        formatValue={(val) => val.toFixed(2)}
-        color="#7B7B7B" /> :
+        formatValue={(val) => {
+          const percent = Math.round(((val - 1) / 9) * 100);
+          return `${percent}%`;
+        }}
+        color="#d946ef" /> :
 
 
       <div className="grid grid-cols-2 gap-x-4 gap-y-6">
@@ -207,6 +210,36 @@ export function DesignTab({
       <div className="flex flex-col gap-4">
         <div className="text-xs font-semibold text-[#737373] uppercase tracking-wide">
           Fill
+        </div>
+
+        {/* Fill Presets */}
+        <div className="grid grid-cols-6 gap-2">
+          {[
+            { id: 'indigo', color: '#6366f1', type: 'solid' },
+            { id: 'fuchsia', color: '#d946ef', type: 'solid' },
+            { id: 'indigo-purple', color: 'linear-gradient(135deg, #6366f1, #a855f7)', type: 'linear', stops: [{id: 's1', color: '#6366f1', position: 0}, {id: 's2', color: '#a855f7', position: 100}] },
+            { id: 'cyan-blue', color: 'linear-gradient(180deg, #06b6d4, #3b82f6)', type: 'linear', stops: [{id: 's1', color: '#06b6d4', position: 0}, {id: 's2', color: '#3b82f6', position: 100}] },
+            { id: 'pink-orange', color: 'radial-gradient(circle, #ec4899, #f97316)', type: 'radial', stops: [{id: 's1', color: '#ec4899', position: 0}, {id: 's2', color: '#f97316', position: 100}] },
+            { id: 'neutral', color: '#404040', type: 'solid' }
+          ].map((preset) => (
+            <button
+              key={preset.id}
+              onClick={() => {
+                if (preset.type === 'solid') {
+                  updateState({ fillType: 'solid', solidColor: preset.color as string });
+                } else {
+                  updateState({
+                    fillType: preset.type as any,
+                    gradientStops: preset.stops as any,
+                    gradientAngle: preset.id === 'indigo-purple' ? 135 : 180
+                  });
+                }
+              }}
+              className="h-8 rounded-md border border-white/10 hover:border-white/30 transition-all overflow-hidden shadow-sm"
+              title={`Apply ${preset.id} preset`}
+              style={{ background: preset.color }}
+            />
+          ))}
         </div>
 
         <div className="flex bg-[#222222] p-1 rounded-lg">

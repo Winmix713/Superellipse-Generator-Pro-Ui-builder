@@ -17,7 +17,8 @@ import {
   Hexagon,
   ChevronUp,
   ChevronDown,
-  Palette } from
+  Palette,
+  Search } from
 'lucide-react';
 import { Layer, SuperellipseState, Preset } from '../../types';
 interface LayerPanelProps {
@@ -52,6 +53,12 @@ export const LayerPanel = memo(function LayerPanel({
     'shapes' | 'icons' | 'effects' | 'custom'>(
     'shapes');
   const [expandedLayer, setExpandedLayer] = useState<string | null>(null);
+  const [searchTerm, setSearchTerm] = useState('');
+
+  const filteredLayers = layers.filter(layer =>
+    layer.name.toLowerCase().includes(searchTerm.toLowerCase())
+  );
+
   const getLayerIcon = (type: string) => {
     switch (type) {
       case 'glow':
@@ -311,13 +318,27 @@ export const LayerPanel = memo(function LayerPanel({
   effectPresets :
   [];
   return (
-    <div className="w-[220px] bg-[#191919] border-r border-[#282828] flex flex-col h-full">
+    <div className="w-[240px] bg-[#141414] border-r border-[#282828] flex flex-col h-full animate-fade-in shadow-xl">
       <div className="flex flex-col flex-1 overflow-hidden">
-        <div className="h-10 flex items-center px-4 text-[11px] font-semibold text-[#737373] tracking-wider select-none mt-2">
-          LAYERS
+        {/* Search Bar */}
+        <div className="px-3 pt-4 pb-2">
+          <div className="relative group">
+            <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-neutral-500 group-focus-within:text-fuchsia-500 transition-colors" />
+            <input
+              type="text"
+              placeholder="Search layers & presets..."
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              className="w-full bg-black/40 border border-white/5 focus:border-fuchsia-500/50 rounded-lg pl-8 pr-3 py-1.5 text-[11px] text-neutral-200 outline-none transition-all placeholder:text-neutral-600"
+            />
+          </div>
+        </div>
+
+        <div className="h-8 flex items-center px-4 text-[10px] font-bold text-neutral-500 uppercase tracking-widest select-none mt-2">
+          Layers
         </div>
         <div className="overflow-y-auto px-2 space-y-0.5 custom-scroll">
-          {layers.map((layer, idx) =>
+          {filteredLayers.map((layer, idx) =>
           <div key={layer.id}>
               <div
               className={`flex items-center justify-between px-2 py-2 rounded-xl transition-colors group select-none ${layer.active ? 'bg-[#222222] text-[#F1F1F1] border border-[#282828]' : 'text-[#7B7B7B] hover:bg-[#222222] hover:text-[#F1F1F1] border border-transparent'}`}>
@@ -460,8 +481,10 @@ export const LayerPanel = memo(function LayerPanel({
         </div>
 
         {presetCategory !== 'custom' &&
-        <div className="grid grid-cols-3 gap-2">
-            {activePresets.map((preset) =>
+        <div className="grid grid-cols-2 gap-2">
+            {activePresets.
+          filter((p) => p.name.toLowerCase().includes(searchTerm.toLowerCase())).
+          map((preset) =>
           <button
             key={preset.name}
             onClick={() => {
@@ -482,14 +505,22 @@ export const LayerPanel = memo(function LayerPanel({
                 });
               }
             }}
-            className="flex flex-col items-center gap-1.5 p-2 rounded-xl border border-transparent bg-[#222222] hover:bg-[#282828] hover:border-[#282828] transition-all duration-200">
+            className="flex flex-col items-start gap-2 p-2.5 rounded-xl border border-white/5 bg-white/5 hover:bg-white/10 hover:border-white/10 transition-all duration-200 group text-left relative overflow-hidden">
 
-                <div className="w-6 h-6 flex items-center justify-center">
+                <div className="w-8 h-8 flex items-center justify-center rounded-lg bg-black/40 shadow-inner group-hover:scale-110 transition-transform">
                   {preset.icon}
                 </div>
-                <span className="text-[9px] text-[#7B7B7B] font-medium truncate w-full text-center">
-                  {preset.name}
-                </span>
+                <div>
+                  <span className="text-[10px] text-neutral-300 font-semibold truncate block">
+                    {preset.name}
+                  </span>
+                  {'exponent' in preset &&
+                <span className="text-[8px] text-neutral-500 font-mono">
+                      n = {(preset as any).exponent.toFixed(1)}
+                    </span>
+                }
+                </div>
+                <div className="absolute top-0 right-0 w-8 h-8 bg-gradient-to-bl from-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
               </button>
           )}
           </div>

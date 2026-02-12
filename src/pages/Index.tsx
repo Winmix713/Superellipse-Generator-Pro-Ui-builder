@@ -21,6 +21,7 @@ import { Canvas, ViewState } from '../components/generator/Canvas';
 import { ControlPanel } from '../components/generator/ControlPanel';
 import { CodePreview } from '../components/generator/CodePreview';
 import { Dock } from '../components/generator/Dock';
+import { StatusBar } from '../components/generator/StatusBar';
 import { ShortcutsModal } from '../components/generator/ShortcutsModal';
 import { ToastContainer } from '../components/generator/Toast';
 import { ContextMenu } from '../components/generator/ContextMenu';
@@ -284,8 +285,8 @@ export function Index() {
       <MenuBar actions={menuBarActions} />
 
       {/* Main application content */}
-      <main className="w-full h-full pt-7 relative z-0 flex items-center justify-center">
-        <div className="w-[95%] max-w-[1400px] h-[85vh] max-h-[800px] rounded-2xl flex flex-col overflow-hidden relative animate-fade-in ring-1 ring-white/15 shadow-2xl bg-black/60 backdrop-blur-2xl border border-white/10">
+      <main className="w-full h-full pt-7 pb-6 relative z-0 flex items-center justify-center">
+        <div className="w-[98%] max-w-[1600px] h-[88vh] max-h-[900px] rounded-2xl flex flex-col overflow-hidden relative animate-fade-in ring-1 ring-white/10 shadow-2xl bg-black/60 backdrop-blur-3xl border border-white/5">
           {/* Title bar with integrated toolbar */}
           <TitleBar
             onExportSVG={exportSVG}
@@ -387,6 +388,8 @@ export function Index() {
         isOpen={showShortcuts}
         onClose={() => setShowShortcuts(false)} />
 
+      {/* Status bar */}
+      <StatusBar state={state} />
 
       {/* Toast notifications */}
       <ToastContainer toasts={toasts} onDismiss={dismissToast} />
