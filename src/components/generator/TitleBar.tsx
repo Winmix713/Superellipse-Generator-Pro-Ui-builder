@@ -98,8 +98,8 @@ export function TitleBar({
           <span className="text-sm font-semibold tracking-tight text-neutral-200">
             SuperellipseGen
           </span>
-          <span className="text-[10px] font-medium bg-neutral-800 text-neutral-400 px-1.5 py-0.5 rounded border border-neutral-700/50">
-            v7
+          <span className="text-[10px] font-medium bg-fuchsia-500/10 text-fuchsia-400 px-1.5 py-0.5 rounded border border-fuchsia-500/20">
+            v8 ULTRA
           </span>
         </div>
       </div>

@@ -99,9 +99,9 @@ export const ControlPanel = memo(function ControlPanel({
     }
   };
   return (
-    <div className="w-[280px] bg-[#191919] border-l border-[#282828] flex flex-col custom-scroll overflow-y-auto">
+    <div className="w-[280px] bg-black/40 backdrop-blur-2xl border-l border-white/10 flex flex-col custom-scroll overflow-y-auto animate-fade-in shadow-2xl">
       <div
-        className="flex p-2 gap-1 border-b border-[#1E1E1E] shrink-0"
+        className="flex p-2 gap-1 border-b border-white/5 shrink-0 bg-white/5"
         role="tablist">
 
         {(['DESIGN', 'GLOW', 'FX', 'TEXT'] as ControlTab[]).map((tab) =>
@@ -110,13 +110,15 @@ export const ControlPanel = memo(function ControlPanel({
           onClick={() => setActiveTab(tab)}
           role="tab"
           aria-selected={activeTab === tab}
-          className={`flex-1 py-1.5 text-[11px] font-medium rounded-full transition-colors ${activeTab === tab ? 'text-[#191919] bg-[#F1F1F1] shadow-sm' : 'text-[#7B7B7B] hover:text-[#F1F1F1]'}`}>
+          className={`flex-1 py-2 text-[10px] font-bold rounded-lg transition-all duration-200 uppercase tracking-widest ${activeTab === tab ? 'text-white bg-fuchsia-600 shadow-lg shadow-fuchsia-900/20' : 'text-neutral-500 hover:text-neutral-300 hover:bg-white/5'}`}>
 
             {tab}
           </button>
         )}
       </div>
-      {renderTabContent()}
+      <div className="flex-1 overflow-y-auto custom-scroll">
+        {renderTabContent()}
+      </div>
     </div>);
 
 });

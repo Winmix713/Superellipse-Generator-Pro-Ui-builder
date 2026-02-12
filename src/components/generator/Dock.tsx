@@ -11,7 +11,8 @@ import {
   Undo2,
   Redo2,
   Square,
-  Type
+  Type,
+  Palette
 } from 'lucide-react';
 
 export interface DockProps {
@@ -27,6 +28,7 @@ export interface DockProps {
   onExportSVG: () => void;
   canUndo: boolean;
   canRedo: boolean;
+  onToggleQuickStyles?: () => void;
 }
 
 /**
@@ -45,12 +47,21 @@ export function Dock({
   onCopySVG,
   onExportSVG,
   canUndo,
-  canRedo
+  canRedo,
+  onToggleQuickStyles
 }: DockProps) {
   return (
     <div className="flex items-center gap-1.5 p-1.5 bg-black/40 backdrop-blur-2xl border border-white/10 rounded-full shadow-2xl animate-fade-in">
       {/* Selection Tools */}
       <div className="flex items-center gap-1 bg-white/5 rounded-full p-1">
+        <button
+          onClick={onToggleQuickStyles}
+          className="p-2 text-fuchsia-400 hover:text-white hover:bg-fuchsia-600 rounded-full transition-all duration-200"
+          title="Quick Styles (P)"
+        >
+          <Palette className="w-4 h-4" />
+        </button>
+        <div className="w-px h-4 bg-white/10 mx-0.5" />
         <button
           onClick={() => onSetTool('select')}
           className={`p-2 rounded-full transition-all duration-200 ${

@@ -171,43 +171,54 @@ export function CodePreview({ state, onCopySVG, onCopyCSS }: CodePreviewProps) {
   }];
 
   return (
-    <div className="w-[280px] bg-neutral-900 border-l border-neutral-800 flex flex-col h-full">
+    <div className="w-[300px] bg-black/60 backdrop-blur-3xl border-l border-white/10 flex flex-col h-full animate-fade-in shadow-2xl relative overflow-hidden group">
+      <div className="absolute inset-0 bg-gradient-to-br from-fuchsia-500/5 to-transparent pointer-events-none" />
+
       {/* Header */}
-      <div className="flex items-center justify-between px-4 py-3 border-b border-neutral-800 shrink-0">
-        <span className="text-[11px] font-semibold text-neutral-400 uppercase tracking-wider">
-          Code Preview
-        </span>
+      <div className="flex items-center justify-between px-4 py-4 border-b border-white/5 shrink-0 bg-white/5">
+        <div className="flex items-center gap-2">
+          <div className="w-2 h-2 rounded-full bg-fuchsia-500 animate-pulse" />
+          <span className="text-[10px] font-bold text-neutral-400 uppercase tracking-widest">
+            Inspector: Code
+          </span>
+        </div>
         <button
           onClick={handleCopy}
-          className="flex items-center gap-1.5 text-[10px] text-neutral-400 hover:text-fuchsia-400 transition-colors">
+          className="flex items-center gap-1.5 px-2 py-1 rounded-md bg-white/5 hover:bg-fuchsia-600 hover:text-white text-[10px] text-neutral-400 transition-all">
 
           {copied ?
-          <Check className="w-3 h-3 text-green-400" /> :
+          <Check className="w-3 h-3 text-white" /> :
 
           <Copy className="w-3 h-3" />
           }
-          {copied ? 'Copied!' : 'Copy'}
+          <span className="font-semibold">{copied ? 'Copied' : 'Copy'}</span>
         </button>
       </div>
 
       {/* Tabs */}
-      <div className="flex p-2 gap-1 border-b border-neutral-800 shrink-0">
+      <div className="flex p-2 gap-1 border-b border-white/5 shrink-0 bg-black/20">
         {tabs.map((t) =>
         <button
           key={t.key}
           onClick={() => setTab(t.key)}
-          className={`flex-1 flex items-center justify-center gap-1 py-1.5 text-[10px] font-medium rounded transition-colors ${tab === t.key ? 'text-neutral-900 bg-neutral-200 shadow-sm' : 'text-neutral-500 hover:text-neutral-300'}`}>
+          className={`flex-1 flex items-center justify-center gap-1.5 py-2 text-[10px] font-bold rounded-lg transition-all duration-200 ${tab === t.key ? 'text-white bg-white/10 shadow-inner' : 'text-neutral-500 hover:text-neutral-300 hover:bg-white/5'}`}>
 
             {t.icon} {t.label}
           </button>
         )}
       </div>
 
-      {/* Code */}
-      <div className="flex-1 overflow-auto custom-scroll p-4">
-        <pre className="text-[10px] font-mono text-neutral-300 leading-relaxed whitespace-pre-wrap break-all">
+      {/* Code Area */}
+      <div className="flex-1 overflow-auto custom-scroll p-5 font-mono text-[11px] leading-relaxed relative">
+        <div className="absolute top-0 left-0 w-1 h-full bg-fuchsia-500/20" />
+        <pre className="text-neutral-300 whitespace-pre-wrap break-all selection:bg-fuchsia-500/30">
           {codeContent}
         </pre>
+      </div>
+
+      <div className="px-4 py-2 border-t border-white/5 bg-black/40 text-[9px] text-neutral-600 font-mono flex justify-between">
+        <span>MODE: READ_WRITE</span>
+        <span>{tab.toUpperCase()} ENGINE v8</span>
       </div>
     </div>);
 

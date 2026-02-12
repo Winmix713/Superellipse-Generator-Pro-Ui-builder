@@ -22,6 +22,7 @@ import { ControlPanel } from '../components/generator/ControlPanel';
 import { CodePreview } from '../components/generator/CodePreview';
 import { Dock } from '../components/generator/Dock';
 import { StatusBar } from '../components/generator/StatusBar';
+import { QuickStyleModal } from '../components/generator/QuickStyleModal';
 import { ShortcutsModal } from '../components/generator/ShortcutsModal';
 import { ToastContainer } from '../components/generator/Toast';
 import { ContextMenu } from '../components/generator/ContextMenu';
@@ -101,6 +102,8 @@ export function Index() {
   });
   // Tool State
   const [activeTool, setActiveTool] = useState<'select' | 'hand'>('select');
+  const [showQuickStyles, setShowQuickStyles] = useState(false);
+
   // View Actions
   const handleZoomIn = useCallback(() => {
     setView((prev) => ({
@@ -316,7 +319,8 @@ export function Index() {
               onCopySVG={copySVG}
               onExportSVG={exportSVG}
               canUndo={canUndo}
-              canRedo={canRedo} />
+              canRedo={canRedo}
+              onToggleQuickStyles={() => setShowQuickStyles(!showQuickStyles)} />
 
             } />
 
@@ -390,6 +394,14 @@ export function Index() {
 
       {/* Status bar */}
       <StatusBar state={state} />
+
+      {/* Quick Styles Modal */}
+      <QuickStyleModal
+        isOpen={showQuickStyles}
+        onClose={() => setShowQuickStyles(false)}
+        state={state}
+        updateState={updateState}
+      />
 
       {/* Toast notifications */}
       <ToastContainer toasts={toasts} onDismiss={dismissToast} />
