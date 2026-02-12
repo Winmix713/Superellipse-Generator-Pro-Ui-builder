@@ -50,8 +50,8 @@ export function WelcomeModal({
               <h2 className="text-base font-bold text-white">
                 Superellipse Generator
               </h2>
-              <p className="text-[11px] text-neutral-500">
-                PRO v7 — Ultra Design Tool
+              <p className="text-[11px] text-neutral-500 uppercase tracking-widest font-mono">
+                PRO v8 — Ultra Design Engine
               </p>
             </div>
           </div>
