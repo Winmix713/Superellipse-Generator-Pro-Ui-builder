@@ -13,6 +13,7 @@ interface MenuItem {
   shortcut?: string;
   action?: () => void;
   divider?: boolean;
+  header?: boolean;
   disabled?: boolean;
   checked?: boolean;
   sub?: MenuItem[];
@@ -32,11 +33,17 @@ function MenuDropdown({
   return (
     <div
       ref={ref}
-      className="absolute top-full left-0 mt-0.5 w-56 bg-[#1e1e1e]/98 backdrop-blur-xl border border-white/10 rounded-lg shadow-2xl py-1 z-[200] animate-fade-in">
+      className="absolute top-full left-0 mt-1 w-56 mac-dropdown border border-black/5 py-1 z-[200] animate-fade-in">
 
       {items.map((item, i) => {
         if (item.divider)
-        return <div key={`d-${i}`} className="h-px bg-white/10 my-1 mx-2" />;
+        return <div key={`d-${i}`} className="h-px bg-[#E6E6E6] plus-darker my-1 mx-2" />;
+        if (item.header)
+        return (
+          <div key={`h-${i}`} className="px-4.5 py-1.5 text-[10px] font-bold text-[#727272] uppercase tracking-tight plus-darker">
+            {item.label}
+          </div>
+        );
         if (item.sub) {
           return <SubMenu key={i} item={item} onClose={onClose} />;
         }
@@ -50,22 +57,22 @@ function MenuDropdown({
               }
             }}
             disabled={item.disabled}
-            className={`w-full flex items-center justify-between px-3 py-[5px] text-[13px] transition-colors ${item.disabled ? 'text-white/25 cursor-not-allowed' : 'text-white/80 hover:bg-white/10 hover:text-white'}`}>
+            className={`w-full flex items-center justify-between px-3 py-[5px] text-[13px] transition-colors rounded-md mx-0 ${item.disabled ? 'text-black/20 cursor-not-allowed' : 'text-[#1A1A1A] plus-darker hover:bg-[#E6E6E6]'}`}>
 
             <div className="flex items-center gap-2">
               {item.checked !== undefined &&
               <span className="w-3.5">
                   {item.checked ?
-                <Check className="w-3 h-3 text-white/70" /> :
+                <Check className="w-3 h-3 text-black/70" /> :
 
                 ''
                 }
                 </span>
               }
-              <span>{item.label}</span>
+              <span className="font-[510]">{item.label}</span>
             </div>
             {item.shortcut &&
-            <span className="text-[11px] text-white/30 font-mono ml-4">
+            <span className="text-[11px] text-black/40 font-normal ml-4">
                 {item.shortcut}
               </span>
             }
@@ -83,16 +90,22 @@ function SubMenu({ item, onClose }: {item: MenuItem;onClose: () => void;}) {
       onMouseEnter={() => setOpen(true)}
       onMouseLeave={() => setOpen(false)}>
 
-      <div className="w-full flex items-center justify-between px-3 py-[5px] text-[13px] text-white/80 hover:bg-white/10 hover:text-white cursor-default">
+      <div className="w-full flex items-center justify-between px-3 py-[5px] text-[13px] text-[#1A1A1A] plus-darker hover:bg-[#E6E6E6] cursor-default font-[510]">
         <span>{item.label}</span>
-        <span className="text-white/30 text-xs">›</span>
+        <span className="text-black/30 text-xs">›</span>
       </div>
       {open && item.sub &&
-      <div className="absolute left-full top-0 ml-0.5 w-52 bg-[#1e1e1e]/98 backdrop-blur-xl border border-white/10 rounded-lg shadow-2xl py-1 z-[201]">
+      <div className="absolute left-full top-0 ml-1 w-52 mac-dropdown border border-black/5 shadow-2xl py-1 z-[201]">
           {item.sub.map((sub, j) => {
           if (sub.divider)
           return (
-            <div key={`sd-${j}`} className="h-px bg-white/10 my-1 mx-2" />);
+            <div key={`sd-${j}`} className="h-px bg-[#E6E6E6] plus-darker my-1 mx-2" />);
+          if (sub.header)
+          return (
+            <div key={`sh-${j}`} className="px-4.5 py-1.5 text-[10px] font-bold text-[#727272] uppercase tracking-tight plus-darker">
+              {sub.label}
+            </div>
+          );
 
           return (
             <button
@@ -104,22 +117,22 @@ function SubMenu({ item, onClose }: {item: MenuItem;onClose: () => void;}) {
                 }
               }}
               disabled={sub.disabled}
-              className={`w-full flex items-center justify-between px-3 py-[5px] text-[13px] ${sub.disabled ? 'text-white/25 cursor-not-allowed' : 'text-white/80 hover:bg-white/10 hover:text-white'}`}>
+              className={`w-full flex items-center justify-between px-3 py-[5px] text-[13px] transition-colors ${sub.disabled ? 'text-black/20 cursor-not-allowed' : 'text-[#1A1A1A] plus-darker hover:bg-[#E6E6E6]'}`}>
 
                 <div className="flex items-center gap-2">
                   {sub.checked !== undefined &&
                 <span className="w-3.5">
                       {sub.checked ?
-                  <Check className="w-3 h-3 text-white/70" /> :
+                  <Check className="w-3 h-3 text-black/70" /> :
 
                   ''
                   }
                     </span>
                 }
-                  <span>{sub.label}</span>
+                  <span className="font-[510]">{sub.label}</span>
                 </div>
                 {sub.shortcut &&
-              <span className="text-[11px] text-white/30 font-mono ml-4">
+              <span className="text-[11px] text-black/40 font-normal ml-4">
                     {sub.shortcut}
                   </span>
               }
